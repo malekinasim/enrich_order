@@ -1,0 +1,11 @@
+{
+  "type": "record",
+  "name": "UserProfile",
+  "namespace": "com.example.avro",
+  "fields": [
+    { "name": "userId", "type": "string" },
+    { "name": "fullName", "type": "string" },
+    { "name": "tier", "type": ["null", "string"], "default": null },
+    { "name": "country", "type": ["null", "string"], "default": null }
+  ]
+}

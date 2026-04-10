@@ -1,0 +1,22 @@
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "orderId": "externalOrder.id",
+      "userId": "externalOrder.user.id",
+      "amount": "externalOrder.payment.amount",
+      "currency": "externalOrder.payment.currency",
+      "fullName": "externalOrder.user.name",
+      "tier": "externalOrder.user.tier",
+      "country": "externalOrder.user.country"
+    }
+  },
+  {
+    "operation": "default",
+    "spec": {
+      "externalOrder": {
+        "source": "legacy-modern-sync"
+      }
+    }
+  }
+]

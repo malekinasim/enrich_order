@@ -1,0 +1,30 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: order-enrichment
+
+  kafka:
+    bootstrap-servers: localhost:29092
+    properties:
+      schema.registry.url: http://localhost:8081
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+    streams:
+      application-id: order-enrichment-app
+      client-id: order-enrichment-client
+      properties:
+        processing.guarantee: exactly_once_v2
+        default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        # custom poison-pill handling
+        #default.deserialization.exception.handler: com.example.orderenrichment.kafka.dlt.DltDeserializationExceptionHandler
+
+logging:
+  level:
+    root: INFO
+    org.apache.kafka: INFO
